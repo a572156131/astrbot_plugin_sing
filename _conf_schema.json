@@ -1,0 +1,148 @@
+{
+  "music_api_url": {
+    "description": "音乐搜索接口地址",
+    "type": "string",
+    "default": "https://jkapi.com/api/music",
+    "hint": "返回 JSON，字段包含 code / name / artist / music_url。"
+  },
+  "music_api_key": {
+    "description": "音乐接口密钥",
+    "type": "string",
+    "default": "",
+    "hint": "填写后可搜索并获取可用下载地址。"
+  },
+  "music_platform": {
+    "description": "音源平台",
+    "type": "string",
+    "default": "both",
+    "options": ["both", "qq", "wy"],
+    "hint": "both = 先查 QQ 音乐，没有再查网易云；也可以固定用 qq 或 wy。"
+  },
+  "service_url": {
+    "description": "RVC 翻唱服务地址",
+    "type": "string",
+    "default": "http://127.0.0.1:18888"
+  },
+  "api_token": {
+    "description": "翻唱服务鉴权令牌",
+    "type": "string",
+    "default": "",
+    "hint": "与服务端 AI_COVER_API_TOKEN 一致，留空表示不鉴权。"
+  },
+  "default_model": {
+    "description": "默认音色模型",
+    "type": "string",
+    "default": "guanguanV1",
+    "hint": "发送 /唱 时未指定音色就使用它。"
+  },
+  "timeout_seconds": {
+    "description": "单次翻唱超时秒数",
+    "type": "int",
+    "default": 1800
+  },
+  "dedupe_seconds": {
+    "description": "重复请求去重窗口（秒）",
+    "type": "int",
+    "default": 300,
+    "hint": "同一条消息或同一段文字在这段时间内只处理一次，避免平台重复派发导致跑两遍。"
+  },
+  "send_as_record": {
+    "description": "以语音消息发送结果",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭时以 MP3 文件形式发送。"
+  },
+  "index_rate": {
+    "description": "RVC 特征索引占比",
+    "type": "float",
+    "default": 0.75,
+    "slider": {"min": 0, "max": 1, "step": 0.05}
+  },
+  "rms_mix_rate": {
+    "description": "音量包络融合比例",
+    "type": "float",
+    "default": 0.25,
+    "slider": {"min": 0, "max": 1, "step": 0.05}
+  },
+  "protect": {
+    "description": "清辅音保护",
+    "type": "float",
+    "default": 0.25,
+    "slider": {"min": 0, "max": 1, "step": 0.05}
+  },
+  "msg_searching": {
+    "description": "文案：开始搜索",
+    "type": "string",
+    "default": "正在搜索「{keyword}」…",
+    "hint": "可用占位符：{keyword}"
+  },
+  "msg_found": {
+    "description": "文案：找到歌曲",
+    "type": "string",
+    "default": "找到：{artist} - {title}（{album}）｜{platform}",
+    "hint": "可用占位符：{artist} {title} {album} {keyword} {platform}"
+  },
+  "msg_done": {
+    "description": "文案：翻唱完成",
+    "type": "string",
+    "default": "翻唱完成：{model}｜{title}",
+    "hint": "可用占位符：{model} {title} {artist}"
+  },
+  "msg_done_shift": {
+    "description": "文案：翻唱完成（带变调）",
+    "type": "string",
+    "default": "翻唱完成：{model}｜{title}｜人声变调 {transpose}",
+    "hint": "可用占位符：{model} {title} {artist} {transpose}"
+  },
+  "msg_vocal_done": {
+    "description": "文案：纯人声翻唱完成",
+    "type": "string",
+    "default": "干声版完成：{model}｜{title}",
+    "hint": "可用占位符：{model} {title}"
+  },
+  "msg_vocal_done_shift": {
+    "description": "文案：纯人声翻唱完成（带变调）",
+    "type": "string",
+    "default": "干声版完成：{model}｜{title}｜人声变调 {transpose}",
+    "hint": "可用占位符：{model} {title} {transpose}"
+  },
+  "msg_usage": {
+    "description": "文案：用法提示",
+    "type": "string",
+    "default": "用法（前面的斜杠可以不加）：\n唱一首 / 唱首 / 唱个 歌手-歌名 [音色] [人声变调] [平台]   带伴奏翻唱\n唱原音 歌手-歌名 [音色] [人声变调] [平台]                  只要人声，不要伴奏\n平台可写 qq 或 网易云，不写就按配置自动找\n例：唱一首 不是花火呀-年轮\n     唱个 年轮 听一下\n     唱首 年轮 guanguanV1 0 网易云\n     唱原音 年轮 2 qq"
+  },
+  "msg_no_key": {
+    "description": "文案：未配置密钥",
+    "type": "string",
+    "default": "插件还没配置音乐接口密钥，请先在配置页填写。"
+  },
+  "msg_bad_transpose": {
+    "description": "文案：变调超范围",
+    "type": "string",
+    "default": "人声变调必须在 -24 到 24 之间。"
+  },
+  "msg_error_search": {
+    "description": "文案：搜索失败",
+    "type": "string",
+    "default": "搜索失败：{error}",
+    "hint": "可用占位符：{error}"
+  },
+  "msg_error_download": {
+    "description": "文案：下载失败",
+    "type": "string",
+    "default": "下载失败：{error}",
+    "hint": "可用占位符：{error}"
+  },
+  "msg_error_cover": {
+    "description": "文案：翻唱失败",
+    "type": "string",
+    "default": "翻唱失败：{error}",
+    "hint": "可用占位符：{error}"
+  },
+  "msg_timeout": {
+    "description": "文案：翻唱超时",
+    "type": "string",
+    "default": "翻唱超时（{seconds} 秒），可以稍后再试或换一首短一点的歌。",
+    "hint": "可用占位符：{seconds}"
+  }
+}
